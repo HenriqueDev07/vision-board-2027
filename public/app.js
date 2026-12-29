@@ -181,6 +181,12 @@
       pt: "Cortei ornamento, aumentei contrastes e simplifiquei o quadro no telemóvel. Ficou uma grelha editorial, cenas desenhadas em código e um quadro que se pode estragar e voltar a montar.",
       en: "I cut ornament, raised contrast and simplified the board on phones. What remained: an editorial grid, scenes drawn in code and a board you can mess up and put back together."
     },
+    "process.captionsLabel": { pt: "Resultado real do pedido ao ChatGPT", en: "The actual result of the request to ChatGPT" },
+    "process.captionsTitle": { pt: "Oito legendas para oito peças.", en: "Eight captions for eight pieces." },
+    "process.captionsIntro": {
+      pt: "Pedido ao ChatGPT: oito legendas curtas, em português de Portugal, para oito peças do quadro. Estas são as oito frases que escreveu, tal como ficaram, e estão nas peças correspondentes. O resto do trabalho — a estrutura, o HTML, o CSS, o JavaScript e as cenas SVG — foi feito em código.",
+      en: "Request to ChatGPT: eight short captions, in European Portuguese, for eight pieces of the board. These are the eight sentences it wrote, exactly as they stand, and they appear on the matching pieces. The rest of the work — the structure, HTML, CSS, JavaScript and the SVG scenes — was done in code."
+    },
     "process.humanTitle": { pt: "O que ficou humano", en: "What stayed human" },
     "process.human1": { pt: "Escolher as cadeiras, as datas e o que dizer.", en: "Choosing the classes, the dates and what to say." },
     "process.human2": { pt: "Cortar o que soava a frase de motivação.", en: "Cutting whatever sounded like a motivational poster." },
@@ -514,7 +520,8 @@
       text: {
         pt: "A folha vira. O portão lógico faz sentido. Saio da sala antes do relógio.",
         en: "The page turns. Logic gates finally click. I leave the room before the clock does."
-      }
+      },
+      caption: "Mais livros, menos scroll, mais conhecimento."
     },
     {
       id: "treino", cat: "body", theme: "lime", size: "m", tilt: 1.4, scene: sceneTreino,
@@ -523,7 +530,8 @@
       text: {
         pt: "Flexões, prancha e foco na barriga. Sem saltos, sem desculpas. O corpo acorda primeiro.",
         en: "Push-ups, planks and a focus on the core. No jumping, no excuses. The body wakes up first."
-      }
+      },
+      caption: "Corpo forte, mente disciplinada, treino em casa."
     },
     {
       id: "ganhos", cat: "money", theme: "butter", size: "m", tilt: 1.8, scene: sceneGanhos,
@@ -532,7 +540,8 @@
       text: {
         pt: "Trabalho remoto, sites pequenos, automações. O extrato deixa de ser uma surpresa.",
         en: "Remote work, small websites, automations. Bank statements stop being a surprise."
-      }
+      },
+      caption: "500 €/mês: talento, IA e liberdade remota."
     },
     {
       id: "ia", cat: "money", theme: "ink", size: "m", tilt: -1.3, scene: sceneIa,
@@ -550,7 +559,8 @@
       text: {
         pt: "Interfaces e Periféricos a 7. Análise Matemática 1 a 18. Álgebra Linear a 20. Três exames, um só foco.",
         en: "Interfaces and Peripherals on the 7th. Mathematical Analysis 1 on the 18th. Linear Algebra on the 20th. Three exams, one focus."
-      }
+      },
+      caption: "Janeiro aprovado. 2027 começa com tudo dominado."
     },
     {
       id: "site", cat: "money", theme: "violet", size: "s", tilt: -1.4, scene: sceneSite,
@@ -559,7 +569,8 @@
       text: {
         pt: "O café da esquina já aparece no Google. O negócio é dele; o orgulho é meu.",
         en: "The corner café now shows up on Google. The business is theirs; the pride is mine."
-      }
+      },
+      caption: "Programar o futuro, construir a minha independência."
     },
     {
       id: "auto", cat: "money", theme: "coral", size: "m", tilt: 1.6, scene: sceneAuto,
@@ -568,7 +579,8 @@
       text: {
         pt: "Marcações, lembretes e faturas a tratar sozinhos. O negócio local ganha tempo; eu também.",
         en: "Bookings, reminders and invoices handle themselves. The local business gains time; so do I."
-      }
+      },
+      caption: "2027: crescer, conquistar e viver sem limites."
     },
     {
       id: "ingles", cat: "vida", theme: "paper", size: "s", tilt: -2.0, scene: sceneIngles,
@@ -577,7 +589,8 @@
       text: {
         pt: "Inglês todas as semanas, sem vergonha do sotaque. Conversas inteiras, não só frases.",
         en: "English every week, accent and all. Full conversations, not just set phrases."
-      }
+      },
+      caption: "Disciplina diária, resultados extraordinários."
     },
     {
       id: "frances", cat: "vida", theme: "sky", size: "s", tilt: 1.9, scene: sceneFrances,
@@ -604,7 +617,8 @@
       text: {
         pt: "Chão de basalto, névoa nas levadas e o Atlântico inteiro ao lado. Reservar. Ir. Respirar.",
         en: "Basalt ground, mist on the levadas and the whole Atlantic beside me. Book it. Go. Breathe."
-      }
+      },
+      caption: "Novos destinos, novas culturas, novas perspetivas."
     },
     {
       id: "mesa", cat: "vida", theme: "coral", size: "m", tilt: -1.3, scene: sceneMesa,
@@ -659,6 +673,7 @@
         <div class="piece__scene" aria-hidden="true">${p.scene(lang)}</div>
         <h3 class="piece__title">${p.title[lang]}</h3>
         <p class="piece__text">${p.text[lang]}</p>
+        ${p.caption ? `<p class="piece__caption" lang="pt-PT"><span class="piece__caption-mark" aria-hidden="true">✳</span>${p.caption}</p>` : ""}
       </div>`;
   }
 
