@@ -24,7 +24,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          BASE="https://2027-o-ano-em-construcao-3yhc11-preview.freebuff.site"
+          SRC="https://2027-o-ano-em-construcao-3yhc11-preview.freebuff.site"
+          BASE="https://2027-o-ano-em-construcao-3yhc11.freebuff.site"
           PAGES="https://henriquedev07.github.io/vision-board-2027/"
           PAGES_NOSLASH="https://henriquedev07.github.io/vision-board-2027"
 
@@ -34,7 +35,7 @@ jobs:
           # 1. Updated source files: captions on eight pieces and the process section.
           mkdir -p public
           for f in index.html styles.css app.js; do
-            curl -fsSL --retry 3 "$BASE/$f?v=20261229-captions" -o "public/$f"
+            curl -fsSL --retry 3 "$SRC/$f?v=20261229-captions" -o "public/$f"
           done
           git add public/index.html public/styles.css public/app.js
           git commit -m "feat: add the eight ChatGPT captions to the board and process" -m "Shows the eight real captions on the closest pieces and in a new process block, without changing the existing piece text or design."
